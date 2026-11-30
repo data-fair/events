@@ -41,9 +41,7 @@ export default defineConfig(({ command, isPreview }) => ({
   },
   plugins: [
     VueRouter({
-      dts: './dts/typed-router.d.ts',
-      // by the vite command, not NODE_ENV that a build can inherit by mistake
-      exclude: command === 'build' ? ['src/pages/dev.vue', 'src/pages/dev/**'] : []
+      dts: './dts/typed-router.d.ts'
     }),
     Vue(),
     VueI18nPlugin(),
