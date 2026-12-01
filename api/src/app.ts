@@ -1,5 +1,5 @@
 import { resolve } from 'node:path'
-import { errorHandler, createSiteMiddleware, createSpaMiddleware, session } from '@data-fair/lib-express/index.js'
+import { errorHandler, createSiteMiddleware, createSpaMiddleware, session, createPingHandler } from '@data-fair/lib-express/index.js'
 import { reqLogFields } from '@data-fair/lib-express/req-log-context.js'
 import log, { withLogContext } from '@data-fair/lib-node/log.js'
 import { apiDocs } from '../contract/api-docs.ts'
@@ -14,6 +14,7 @@ import webhooksRouter from './webhooks/router.ts'
 import webhookSubscriptionsRouter from './webhook-subscriptions/router.ts'
 import uiLogsRouter from './ui-logs/router.ts'
 import adminRouter from './admin/router.ts'
+import { ownChecks } from './admin/health.ts'
 import config, { uiConfig } from '#config'
 
 const app = express()
@@ -35,9 +36,10 @@ app.use(helmet({
 app.set('query parser', 'simple')
 app.use(express.json())
 
-app.use('/api/ping', (req, res) => res.send('ok'))
-
 app.use(createSiteMiddleware('events'))
+
+// after the site middleware: it strips the /events prefix of the public path
+app.get('/api/ping', createPingHandler(ownChecks))
 
 // every line of a request carries the ip and the host
 app.use((req, res, next) => withLogContext(reqLogFields(req), next))
