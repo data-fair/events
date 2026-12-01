@@ -65,6 +65,18 @@
   </div>
 </template>
 
+<i18n lang="yaml">
+  en:
+    noEvents: No recent activity.
+    loadError: The recent activity could not be loaded.
+    admin: Administrator
+
+  fr:
+    noEvents: Aucune activité récente.
+    loadError: L'activité récente n'a pas pu être chargée.
+    admin: Administrateur
+</i18n>
+
 <script setup lang="ts">
 import type { LocalizedEvent } from '#api/types'
 import EventOriginatorAvatar from '@data-fair/lib-vuetify-events/EventOriginatorAvatar.vue'
@@ -84,15 +96,3 @@ const originatorName = (event: LocalizedEvent) => {
   return originator?.apiKey?.title || originator?.internalProcess?.title
 }
 </script>
-
-<i18n lang="yaml">
-  en:
-    noEvents: No recent activity.
-    loadError: The recent activity could not be loaded.
-    admin: Administrator
-
-  fr:
-    noEvents: Aucune activité récente.
-    loadError: L'activité récente n'a pas pu être chargée.
-    admin: Administrateur
-</i18n>

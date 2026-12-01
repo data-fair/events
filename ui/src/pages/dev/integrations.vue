@@ -35,9 +35,9 @@
     </p>
     <v-chip-group
       v-model="selected"
+      class="mb-6"
       multiple
       column
-      class="mb-6"
     >
       <v-chip
         v-for="scenario of scenarios"
@@ -53,8 +53,8 @@
     <section
       v-for="scenario of scenarios.filter(s => selected.includes(s.id))"
       :key="scenario.id"
-      class="mb-10"
       :style="{ maxWidth: width }"
+      class="mb-10"
     >
       <h2 class="text-title-large">
         {{ scenario.title }}

@@ -5,8 +5,8 @@
         <v-btn
           v-for="[href, title] in links"
           :key="href"
-          variant="text"
           :href="href"
+          variant="text"
         >
           {{ title }}
         </v-btn>
