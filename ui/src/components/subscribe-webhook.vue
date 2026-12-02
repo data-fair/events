@@ -1,8 +1,8 @@
 <template>
   <v-progress-linear
     v-if="!fetchSubscriptions.data.value"
-    indeterminate
     color="primary"
+    indeterminate
   />
   <template v-else>
     <div class="d-flex align-center flex-wrap ga-2 mb-4">

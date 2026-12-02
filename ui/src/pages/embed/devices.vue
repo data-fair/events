@@ -5,8 +5,8 @@
   >
     <v-progress-linear
       v-if="!registrations"
-      indeterminate
       color="primary"
+      indeterminate
     />
     <template v-else>
       <register-device

@@ -1,8 +1,8 @@
 <template>
   <v-progress-linear
     v-if="!events"
-    indeterminate
     color="primary"
+    indeterminate
   />
   <layout-empty-state
     v-else-if="!events.results.length"
@@ -13,8 +13,8 @@
   <template v-else>
     <v-progress-linear
       :active="fetchEvents.loading.value"
-      indeterminate
       color="primary"
+      indeterminate
     />
     <v-list class="py-0 border-sm rounded">
       <template

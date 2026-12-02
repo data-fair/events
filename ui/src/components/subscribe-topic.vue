@@ -6,8 +6,8 @@
       :label="topic.title"
       :model-value="!!subscription"
       color="primary"
-      hide-details
       density="compact"
+      hide-details
       @update:model-value="switchSubscription"
     />
     <!-- aligned on the label of the switch -->

@@ -3,8 +3,8 @@
   <v-container data-iframe-height>
     <v-progress-linear
       v-if="!notifications"
-      indeterminate
       color="primary"
+      indeterminate
     />
     <template v-else>
       <div class="d-flex align-center flex-wrap ga-2 mb-4">
@@ -36,8 +36,8 @@
       <!-- no role="list": its items are links, as in the bell -->
       <v-list
         v-else
-        class="py-0 border-sm rounded"
         :role="undefined"
+        class="py-0 border-sm rounded"
       >
         <template
           v-for="(notification, i) of notifications"

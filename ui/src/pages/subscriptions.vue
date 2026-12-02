@@ -6,8 +6,8 @@
     </p>
     <v-progress-linear
       v-if="!subscriptions"
-      indeterminate
       color="primary"
+      indeterminate
     />
     <template v-else>
       <div class="d-flex align-center flex-wrap ga-2 mb-4">
@@ -72,8 +72,8 @@
                 :key="output"
                 :value="output"
                 :aria-checked="subscription.outputs.includes(output)"
-                role="checkbox"
                 :prepend-icon="output === 'email' ? mdiEmail : mdiCellphone"
+                role="checkbox"
                 size="small"
                 variant="outlined"
                 color="primary"

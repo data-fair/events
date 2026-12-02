@@ -11,42 +11,42 @@
         <v-select
           v-model="topicKey"
           :items="topics"
-          item-title="title"
-          item-value="key"
           :label="t('topic')"
-          variant="outlined"
-          density="compact"
-          hide-details="auto"
           :rules="[
             (v: string) => !!v || t('required')
           ]"
+          item-title="title"
+          item-value="key"
+          variant="outlined"
+          density="compact"
+          hide-details="auto"
         />
       </v-col>
       <v-col cols="12">
         <v-text-field
           v-model="subscription.title"
           :label="t('title')"
+          :rules="[
+            (v: string) => v && !!v.trim() || t('required')
+          ]"
           variant="outlined"
           density="compact"
           hide-details="auto"
           validate-on="blur"
-          :rules="[
-            (v: string) => v && !!v.trim() || t('required')
-          ]"
         />
       </v-col>
       <v-col cols="12">
         <v-text-field
           v-model="subscription.url"
+          :rules="[
+            (v: string) => v && !!v.trim() || t('required'),
+            (v: string) => !!v.trim().startsWith('http://') || !!v.trim().startsWith('https://') || t('invalidUrl')
+          ]"
           label="URL"
           variant="outlined"
           density="compact"
           hide-details="auto"
           validate-on="blur"
-          :rules="[
-            (v: string) => v && !!v.trim() || t('required'),
-            (v: string) => !!v.trim().startsWith('http://') || !!v.trim().startsWith('https://') || t('invalidUrl')
-          ]"
         />
       </v-col>
       <v-col
@@ -131,10 +131,10 @@
         </template>
       </v-menu>
       <v-btn
-        color="primary"
-        variant="flat"
         :loading="save.loading.value"
         :disabled="!changed || save.loading.value"
+        color="primary"
+        variant="flat"
         @click="save.execute()"
       >
         {{ modelValue._id ? t('save') : t('add') }}

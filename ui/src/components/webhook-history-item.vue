@@ -10,18 +10,18 @@
         />
         <v-icon
           v-if="webhook.status === 'error'"
-          color="error"
           :icon="mdiAlertCircle"
+          color="error"
         />
         <v-icon
           v-if="webhook.status === 'cancelled'"
-          color="error"
           :icon="mdiCancel"
+          color="error"
         />
         <v-icon
           v-if="webhook.status === 'ok'"
-          color="success"
           :icon="mdiCheckCircle"
+          color="success"
         />
       </div>
     </template>
