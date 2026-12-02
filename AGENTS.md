@@ -1,14 +1,12 @@
-# Development notes for events
+# Events
+
+Events is the service of Data Fair, the open source data platform developed by Koumoul, that receives the events emitted by the other services, stores them and manages the notifications and webhooks of users.
+
+Quick start: `npm ci`, `npm run dev` (Docker required; the app is at `http://localhost:5950/events/dev`), then `npm test` in another terminal. More in `CONTRIBUTING.md`.
 
 ## Typing
 
 Types are mostly managed from JSON schemas (for example @api/types/subscription/schema.js), prepared using `npm run build-types` and imported from #types which is an alias for @api/types/index.ts.
-
-## Quality checks
-
-1. Linter: `npm run lint-fix`
-2. Type checking: `npm run check-types`
-3. Docker build passing: `docker build -t events .`
 
 ## Dev environment
 
@@ -27,20 +25,16 @@ Default ports (5950-5957) are in `dev/default.env`, copied to `.env` the first t
 never overwritten. Production names (`MONGO_URL`, `PRIVATE_DIRECTORY_URL`...) override
 `api/config/development.mjs`.
 
-- Read the logs before restarting: nodemon (api) and vite (ui) already reload on file changes.
-- Do not start, stop or restart the dev processes or containers of the user: ask.
-- Never `npm ci` / `npm install` while the env runs.
+nodemon (api) and vite (ui) reload on file changes.
 
-Design specs and implementation plans are not kept in this repository; durable architecture docs live in `docs/architecture/`.
+Design specs and implementation plans are not kept in this repository.
 
 ## Testing
 
 Run tests: `npm run test` (`npm run test-api-fast` stops at the first api failure while iterating)
 Run specific tests: `npm run test tests/features/events/events.api.spec.ts`
 
-On a failure the last lines of the api logs are attached to the trace (`npx playwright show-trace test-results/<test>/trace.zip`); per-test durations of the last run are in `dev/logs/test-timings.json`. Keep the 30 s test timeout (hooks included): a heavy spec calls `test.slow()`. e2e sessions come from simple-directory's API (@tests/fixtures/login.ts), not its login form.
-
-If a test fails with a connection error, read the api logs (`dev/logs/api.log` by default) to diagnose, then stop and ask the user for help.
+On a failure the last lines of the api logs are attached to the trace (`npx playwright show-trace test-results/<test>/trace.zip`); per-test durations of the last run are in `dev/logs/test-timings.json`. Keep the 30 s test timeout (hooks included): a heavy spec calls `test.slow()`. e2e sessions come from simple-directory's API through the shared login helper of `@data-fair/lib-node/playwright-login.js` (@tests/fixtures/login.ts), not its login form.
 
 Test accounts live in simple-directory's mongo storage, in the prefixed sub-space `test_events_` (@tests/support/sd-fixtures.ts): @tests/global-setup.ts upserts them before the spec files are loaded (they log in at import time), and @tests/state-setup.ts cleans and seeds them again under the stateful lock (@tests/support/stateful-lock.ts: one api/e2e run at a time). `clean()` and the state setup call `DELETE /api/test-env?prefix=test_events_`, which removes only what the accounts of that prefix own (400 without a valid `test_<suite>_` prefix): other sub-spaces sharing the database are left alone. Every test account uses the password `passwd`; `test_events_superadmin@test.com` is the simple-directory admin.
 
@@ -48,28 +42,11 @@ The repository ships no dev data. To play around manually, seed an account of yo
 
 Scope tests use the non-human identity `test_events_org1_scope_nhi` (admin of `test_events_org1`, declared in @tests/support/sd-fixtures.ts) through `nhiSession(scope?)` in @tests/support/nhi.ts: it returns cookie and bearer clients for a session limited to the requested scope. It needs the simple-directory `master` image (scoped NHI token exchange, `MANAGE_NHIS`).
 
-Specs live in `tests/features/<feature>/` (`<name>.unit|api|e2e.spec.ts`); setups, fixtures and support helpers stay at the root of `tests/`. Tests are separated in playwright projects: unit (pure functions), api (stateful API endpoints through HTTP) and e2e (UI with playwright browser instrumentation). When working on the e2e part the Playwright test agents provided by the development environment can help.
-
-In case of failures you might find error contexts in @test-results.
+Specs live in `tests/features/<feature>/` (`<name>.unit|api|e2e.spec.ts`); setups, fixtures and support helpers stay at the root of `tests/`. Tests are separated in playwright projects: unit (pure functions), api (stateful API endpoints through HTTP) and e2e (UI with playwright browser instrumentation).
 
 Webhook targets: `startHookServer(handler)` in @tests/support/hook-server.ts listens on a port picked by the OS (never a fixed port: worktrees running their tests at the same time would receive each other's deliveries); `closedPortUrl` is a target where nothing listens.
 
-Quality gates:
-
-| When | What |
-|---|---|
-| commit (`.husky/pre-commit`) | `npm run lint` |
-| push (`.husky/pre-push` → `dev/pre-push.sh`) | type check, unit tests, the `@smoke` api/e2e tests, and the api/e2e spec files changed since `origin/main` |
-| pull request, release tag (`reuse-quality.yml`) | lint, types, UI build, audit, and the whole unit/api/e2e suite |
-
-`@smoke` (`test('...', { tag: '@smoke' }, ...)`) marks a few fast tests over the core flows (event push, subscription and notification, webhook creation, scoped session, subscriptions and notifications pages). Tag a test only if it is fast and covers a path many features depend on. `npm run quality` runs the full gate locally.
-
-### Debugging e2e failures
-
-When e2e tests fail, follow this order:
-1. Use the Playwright MCP tools (`browser_navigate`, `browser_snapshot`, `browser_console_messages`) to inspect failing pages — do NOT write custom Playwright scripts
-2. Check `test-results/` for traces and screenshots
-3. Only then dig into component code
+The gates follow the model shared by the Data Fair services: the pre-push hook (`dev/pre-push.sh`, against `origin/main`), and `reuse-quality.yml` on pull requests and release tags. `npm run quality` runs the full gate locally. The `@smoke` set (`test('...', { tag: '@smoke' }, ...)`) here: event push, subscription and notification, webhook creation, scoped session, subscriptions and notifications pages.
 
 ## Scopes
 
