@@ -6,14 +6,12 @@
     data-iframe-height
   >
     <events-list />
-    <navigation-right>
+    <df-navigation-right>
       <events-search v-model="search" />
-    </navigation-right>
+    </df-navigation-right>
   </v-container>
 </template>
 
 <script lang="ts" setup>
-import NavigationRight from '@data-fair/lib-vuetify/navigation-right.vue'
-
 const search = useStringSearchParam('q')
 </script>

@@ -19,7 +19,6 @@
           item-value="key"
           variant="outlined"
           density="compact"
-          hide-details="auto"
         />
       </v-col>
       <v-col cols="12">
@@ -31,7 +30,6 @@
           ]"
           variant="outlined"
           density="compact"
-          hide-details="auto"
           validate-on="blur"
         />
       </v-col>
@@ -45,7 +43,6 @@
           label="URL"
           variant="outlined"
           density="compact"
-          hide-details="auto"
           validate-on="blur"
         />
       </v-col>
@@ -58,7 +55,6 @@
           :label="t('headerKey')"
           variant="outlined"
           density="compact"
-          hide-details="auto"
         />
       </v-col>
       <v-col
@@ -70,7 +66,6 @@
           :label="t('headerValue')"
           variant="outlined"
           density="compact"
-          hide-details="auto"
         />
       </v-col>
     </v-row>

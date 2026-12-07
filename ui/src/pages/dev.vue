@@ -25,9 +25,9 @@
         </v-btn>
       </v-toolbar-items>
       <v-spacer />
-      <theme-switcher />
+      <df-theme-switcher />
       <df-notification-queue :events-url="$eventsUrl" />
-      <personal-menu dark-mode-switch />
+      <df-personal-menu dark-mode-switch />
     </v-app-bar>
 
     <router-view />
@@ -35,8 +35,6 @@
 </template>
 
 <script setup lang="ts">
-import personalMenu from '@data-fair/lib-vuetify/personal-menu.vue'
-import themeSwitcher from '@data-fair/lib-vuetify/theme-switcher.vue'
 import { DfNotificationQueue } from '@data-fair/lib-vuetify-events'
 import { $eventsUrl } from '../context.ts'
 
