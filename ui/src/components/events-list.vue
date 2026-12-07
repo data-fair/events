@@ -4,7 +4,7 @@
     color="primary"
     indeterminate
   />
-  <layout-empty-state
+  <df-layout-empty-state
     v-else-if="!events.results.length"
     :has-search="!!search"
     :icon="mdiHistory"
@@ -84,7 +84,6 @@ import type { LocalizedEvent } from '#api/types'
 import { mdiHistory } from '@mdi/js'
 import EventOriginatorAvatar from '@data-fair/lib-vuetify-events/EventOriginatorAvatar.vue'
 import { otherOrganization } from '@data-fair/lib-vuetify-events/originator.js'
-import LayoutEmptyState from '@data-fair/lib-vuetify/layout-empty-state.vue'
 
 type EventsRes = { results: LocalizedEvent[], next?: string }
 type Resource = Required<LocalizedEvent>['resource']

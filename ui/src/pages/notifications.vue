@@ -28,7 +28,7 @@
           {{ t('manageSubscriptions') }}
         </v-btn>
       </div>
-      <layout-empty-state
+      <df-layout-empty-state
         v-if="!notifications.length"
         :icon="mdiBellOutline"
         :no-data-text="t('noNotifications')"
@@ -80,7 +80,7 @@
                 dot
                 inline
               />
-              <owner-avatar
+              <df-owner-avatar
                 v-if="notification.sender"
                 :owner="avatarOwner(notification.sender)"
               />
@@ -115,8 +115,6 @@ fr:
 <script lang="ts" setup>
 import type { Notification } from '#api/types'
 import { mdiBellOutline } from '@mdi/js'
-import OwnerAvatar from '@data-fair/lib-vuetify/owner-avatar.vue'
-import LayoutEmptyState from '@data-fair/lib-vuetify/layout-empty-state.vue'
 
 type NotificationsRes = { results: Notification[], count: number, countNew: number }
 

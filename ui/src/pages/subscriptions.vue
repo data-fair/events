@@ -26,7 +26,7 @@
           {{ t('seeNotifications') }}
         </v-btn>
       </div>
-      <layout-empty-state
+      <df-layout-empty-state
         v-if="!subscriptions.length"
         :icon="mdiRss"
         :no-data-text="t('noSubscriptions')"
@@ -42,7 +42,7 @@
           <v-divider v-if="i > 0" />
           <v-list-item lines="two">
             <template #prepend>
-              <owner-avatar
+              <df-owner-avatar
                 v-if="subscription.sender"
                 :owner="avatarOwner(subscription.sender)"
               />
@@ -168,8 +168,6 @@ fr:
 
 <script lang="ts" setup>
 import type { Subscription } from '#api/types'
-import OwnerAvatar from '@data-fair/lib-vuetify/owner-avatar.vue'
-import LayoutEmptyState from '@data-fair/lib-vuetify/layout-empty-state.vue'
 
 const { t, locale } = useI18n()
 const session = useSessionAuthenticated()
