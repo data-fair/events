@@ -7,7 +7,6 @@
       :model-value="!!subscription"
       color="primary"
       density="compact"
-      hide-details
       @update:model-value="switchSubscription"
     />
     <!-- aligned on the label of the switch -->
@@ -23,7 +22,6 @@
         :value="output"
         color="primary"
         density="compact"
-        hide-details
         @update:model-value="sendSubscription.execute(subscription)"
       />
     </div>
