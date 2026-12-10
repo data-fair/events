@@ -8,7 +8,11 @@
   >
     <events-list :first-page-size="5" />
     <df-navigation-right>
-      <events-search v-model="search" />
+      <!-- the lib field's autofocus would grab the focus of the host page from inside this small iframe -->
+      <events-search
+        v-model="search"
+        :autofocus="false"
+      />
     </df-navigation-right>
   </v-container>
 </template>
