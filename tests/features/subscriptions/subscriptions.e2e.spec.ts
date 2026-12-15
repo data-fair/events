@@ -27,7 +27,10 @@ test.describe('Subscriptions UI', () => {
   test('a single sender applies to every topic of the subscribe page', async ({ page, goToWithAuth }) => {
     // the personal account is active: a topic left without the sender would fall back to user:test_events_user1
     await goToWithAuth('/events/embed/subscribe?key=topic1,topic2&title=Topic 1,Topic 2&sender=organization:test_events_org1', 'test_events_user1')
-    await page.getByLabel('Topic 2').check()
+    // the switch turns on once the subscription is saved, not on the click itself: check() would read it too early
+    const topic2 = page.getByLabel('Topic 2')
+    await topic2.click()
+    await expect(topic2).toBeChecked()
 
     const user1 = await axiosAuth('test_events_user1')
     await expect.poll(async () => (await user1.get('/api/subscriptions', { params: { topic: 'topic2' } })).data.results.map((s: any) => `${s.sender?.type}:${s.sender?.id}`))
