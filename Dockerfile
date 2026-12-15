@@ -1,5 +1,5 @@
 ##########################
-FROM node:24.22.1-alpine3.24@sha256:1200d815de24f8dcca745fbf7651d166034a35adbcad8860a8538ffff44f1420 AS base
+FROM node:24.24.0-alpine3.25@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS base
 
 # pick up alpine security fixes published after the base image was built
 RUN apk upgrade --no-cache
@@ -48,7 +48,6 @@ RUN npm run build-types
 ##########################
 FROM installer AS ui
 
-RUN npm i --no-save @rollup/rollup-linux-x64-musl
 COPY --from=types /app/api/config api/config
 COPY --from=types /app/api/types api/types
 ADD /api/src/config.ts api/src/config.ts
