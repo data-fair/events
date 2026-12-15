@@ -46,7 +46,7 @@
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@data-fair/lib-common-types": "^1.28.1",
-    "@data-fair/lib-node": "^3.1.0",
+    "@data-fair/lib-node": "^4.0.0",
     "@data-fair/lib-utils": "^1.15.0",
     "@playwright/test": "^1.58.2",
     "@types/debug": "^4.1.13",
@@ -63,7 +63,7 @@
     "pino-pretty": "^13.2.0",
     "tough-cookie": "^5.1.2",
     "typescript": "^6.0.3",
-    "ws": "^8.20.0"
+    "ws": "^8.23.0"
   },
   "relativeDependencies": {
     "@data-fair/lib-express": "../lib/packages/express",
@@ -72,5 +72,10 @@
   },
   "engines": {
     "node": ">=24.22.1"
+  },
+  "overrides": {
+    "nodemon": {
+      "minimatch": "^11.0.11"
+    }
   }
 }

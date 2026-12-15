@@ -22,7 +22,6 @@
     "@vitejs/plugin-vue": "^6.0.5",
     "debug": "^4.4.3",
     "ofetch": "^1.5.1",
-    "reconnecting-websocket": "^4.4.0",
     "sass-embedded": "^1.97.3",
     "unplugin-auto-import": "^21.0.0",
     "unplugin-vue-components": "^32.1.0",
