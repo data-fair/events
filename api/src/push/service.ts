@@ -1,7 +1,7 @@
 import type { DeviceRegistration, Notification } from '#types'
 
 import https from 'node:https'
-import webpush from 'web-push'
+import * as webpush from 'web-push'
 import dayjs from 'dayjs'
 import Debug from 'debug'
 import config from '#config'
