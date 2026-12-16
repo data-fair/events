@@ -30,47 +30,65 @@
       </v-btn>
     </template>
 
-    <!-- remove the default role="list": its items are links, which breaks list/listitem semantics -->
-    <v-list
-      density="compact"
-      class="py-0"
-      :role="undefined"
-    >
-      <v-list-item v-if="!session.state.user">
-        {{ t('loginRequired.part1') }} <a
-          :href="session.loginUrl()"
-          class="simple-link"
-        >{{ t('loginRequired.part2') }}</a> {{ t('loginRequired.part3') }}
-      </v-list-item>
-      <v-list-item v-else-if="!notifications.length">
-        {{ t('noNotifications') }}
-      </v-list-item>
-      <v-list-item
-        v-for="notif in notifications"
-        v-else
-        :key="notif._id"
-        :href="notif.url"
-        :value="notif._id"
-        :active="notif.new"
-        active-class="text-warning"
-        lines="three"
-      >
-        <template #title>
-          <span :title="notif.title">{{ notif.title }}</span>
-        </template>
-        <template #subtitle>
-          {{ dayjs(notif.date).format('lll') }}
-          <div v-if="notif.body">{{ notif.body }}</div>
-        </template>
-
-        <template
-          v-if="notif.sender"
-          #append
+    <template #default="{ isActive }">
+      <v-card class="d-flex flex-column">
+        <!-- remove the default role="list": its items are links, which breaks list/listitem semantics -->
+        <v-list
+          density="compact"
+          class="py-0 overflow-y-auto"
+          :role="undefined"
         >
-          <owner-avatar :owner="notif.sender" />
+          <v-list-item v-if="!session.state.user">
+            {{ t('loginRequired.part1') }} <a
+              :href="session.loginUrl()"
+              class="simple-link"
+            >{{ t('loginRequired.part2') }}</a> {{ t('loginRequired.part3') }}
+          </v-list-item>
+          <v-list-item v-else-if="!notifications.length">
+            {{ t('noNotifications') }}
+          </v-list-item>
+          <v-list-item
+            v-for="notif in notifications"
+            v-else
+            :key="notif._id"
+            :href="notif.url"
+            :value="notif._id"
+            :active="notif.new"
+            active-class="text-warning"
+            lines="three"
+          >
+            <template #title>
+              <span :title="notif.title">{{ notif.title }}</span>
+            </template>
+            <template #subtitle>
+              {{ dayjs(notif.date).format('lll') }}
+              <div v-if="notif.body">{{ notif.body }}</div>
+            </template>
+
+            <template
+              v-if="notif.sender"
+              #append
+            >
+              <owner-avatar :owner="notif.sender" />
+            </template>
+          </v-list-item>
+        </v-list>
+        <template v-if="notificationsPath && notifications.length">
+          <v-divider />
+          <v-card-actions>
+            <v-btn
+              :to="notificationsPath"
+              variant="text"
+              color="primary"
+              block
+              @click="isActive.value = false"
+            >
+              {{ t('seeAll') }}
+            </v-btn>
+          </v-card-actions>
         </template>
-      </v-list-item>
-    </v-list>
+      </v-card>
+    </template>
   </v-menu>
 </template>
 
@@ -85,7 +103,11 @@ import useWS from '@data-fair/lib-vue/ws.js'
 import { useI18n } from 'vue-i18n'
 import { mdiBell } from '@mdi/js'
 
-const { eventsUrl } = defineProps<{ eventsUrl: string }>()
+const { eventsUrl, notificationsPath } = defineProps<{
+  eventsUrl: string
+  /** route of the host that frames the notifications page of events, no link without it */
+  notificationsPath?: string
+}>()
 
 const session = useSession()
 const { dayjs } = useLocaleDayjs()
@@ -140,6 +162,7 @@ onMounted(() => {
     openNotificationList: Open notification list
     openNotificationListWithCount: Open notification list, {count} new notification | Open notification list, {count} new notifications
     newNotifications: '{count} new notification | {count} new notifications'
+    seeAll: See all the notifications
 
   fr:
     loginRequired:
@@ -150,4 +173,5 @@ onMounted(() => {
     openNotificationList: Ouvrir la liste des notifications
     openNotificationListWithCount: Ouvrir la liste des notifications, {count} nouvelle notification | Ouvrir la liste des notifications, {count} nouvelles notifications
     newNotifications: '{count} nouvelle notification | {count} nouvelles notifications'
+    seeAll: Voir toutes les notifications
 </i18n>

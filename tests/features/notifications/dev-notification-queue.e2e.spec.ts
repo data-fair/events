@@ -32,6 +32,13 @@ test.describe('DfNotificationQueue on dev page', () => {
     await goToWithAuth('/events/dev', 'test_events_user1')
     await page.getByRole('button', { name: 'Open notification list' }).click()
     await expect(page.getByText('Dev page notification title')).toBeVisible()
+
+    // the link to the host's notifications page closes the menu
+    const seeAll = page.getByRole('link', { name: 'See all the notifications' })
+    await seeAll.click()
+    await expect(page).toHaveURL(/\/events\/notifications$/)
+    await expect(seeAll).toBeHidden()
+    await expect(page.getByText('Dev page notification title')).toBeVisible()
   })
 
   test('shows notification in real time via websocket without reload', async ({ page, goToWithAuth }) => {

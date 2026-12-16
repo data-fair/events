@@ -26,7 +26,10 @@
       </v-toolbar-items>
       <v-spacer />
       <df-theme-switcher />
-      <df-notification-queue :events-url="$eventsUrl" />
+      <df-notification-queue
+        :events-url="$eventsUrl"
+        notifications-path="/notifications"
+      />
       <df-personal-menu dark-mode-switch />
     </v-app-bar>
 
