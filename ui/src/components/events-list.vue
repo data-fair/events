@@ -1,6 +1,12 @@
 <template>
+  <v-alert
+    v-if="fetchEvents.error.value"
+    :text="fetchEvents.error.value"
+    color="error"
+    variant="outlined"
+  />
   <v-progress-linear
-    v-if="!events"
+    v-else-if="!events"
     color="primary"
     indeterminate
   />
@@ -107,7 +113,7 @@ const fetchEvents = useAsyncAction(async () => {
   const id = ++fetchId
   const res = await $fetch<EventsRes>('events', { query: { q: search.value || undefined, resource: resourceFilter.value || undefined, size: firstPageSize } })
   if (id === fetchId) events.value = res
-})
+}, { catch: 'error' })
 fetchEvents.execute()
 watch(search, () => fetchEvents.execute())
 

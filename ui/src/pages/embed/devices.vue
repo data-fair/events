@@ -3,8 +3,14 @@
     fluid
     data-iframe-height
   >
+    <v-alert
+      v-if="fetchRegistrations.error.value && !registrations"
+      :text="fetchRegistrations.error.value"
+      color="error"
+      variant="outlined"
+    />
     <v-progress-linear
-      v-if="!registrations"
+      v-else-if="!registrations"
       color="primary"
       indeterminate
     />

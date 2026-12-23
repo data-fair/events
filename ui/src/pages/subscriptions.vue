@@ -4,8 +4,14 @@
     <p class="text-body-medium mb-4">
       {{ t('intro') }}
     </p>
+    <v-alert
+      v-if="refresh.error.value"
+      :text="refresh.error.value"
+      color="error"
+      variant="outlined"
+    />
     <v-progress-linear
-      v-if="!subscriptions"
+      v-else-if="!subscriptions"
       color="primary"
       indeterminate
     />
@@ -172,7 +178,7 @@ import type { Subscription } from '#api/types'
 const { t, locale } = useI18n()
 const session = useSessionAuthenticated()
 
-const { items: subscriptions, count, more } = useLoadMore<Subscription>('subscriptions', () => ({ recipient: session.state.user.id, sort: 'created.date:-1' }))
+const { items: subscriptions, count, refresh, more } = useLoadMore<Subscription>('subscriptions', () => ({ recipient: session.state.user.id, sort: 'created.date:-1' }))
 
 // subscriptions imported from the former notify service can have localized titles
 const localized = (value: string | Record<string, string> | undefined) => {
