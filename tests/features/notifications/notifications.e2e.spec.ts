@@ -53,4 +53,11 @@ test.describe('Notifications UI', () => {
     await expect(page.locator('.v-list-item--active').getByRole('status', { name: 'New notification' })).toHaveCount(1)
     await expect(page.getByText('New notification')).toHaveCount(0)
   })
+
+  test('a failed fetch shows the error instead of loading forever', async ({ page, goToWithAuth }) => {
+    await page.route('**/events/api/notifications?*', route => route.fulfill({ status: 500, contentType: 'text/plain', body: 'list broken' }))
+    await goToWithAuth('/events/embed/notifications', 'test_events_user1')
+    await expect(page.getByRole('main').getByText('list broken')).toBeVisible()
+    await expect(page.getByRole('progressbar')).toHaveCount(0)
+  })
 })

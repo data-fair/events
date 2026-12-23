@@ -9,7 +9,13 @@
         ({{ count }})
       </template>
     </div>
-    <template v-if="webhooks">
+    <v-alert
+      v-if="refresh.error.value"
+      :text="refresh.error.value"
+      color="error"
+      variant="outlined"
+    />
+    <template v-else-if="webhooks">
       <webhook-history-item
         v-for="webhook in webhooks"
         :key="webhook._id"

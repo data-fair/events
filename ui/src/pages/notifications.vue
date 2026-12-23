@@ -1,8 +1,14 @@
 <template>
   <!-- the bell of lib-vuetify-events shows the last 10, this page all of them -->
   <v-container data-iframe-height>
+    <v-alert
+      v-if="refresh.error.value"
+      :text="refresh.error.value"
+      color="error"
+      variant="outlined"
+    />
     <v-progress-linear
-      v-if="!notifications"
+      v-else-if="!notifications"
       color="primary"
       indeterminate
     />
@@ -122,7 +128,7 @@ const { t } = useI18n()
 const session = useSessionAuthenticated()
 const { dayjs } = useLocaleDayjs()
 
-const { items: notifications, count, first, more } = useLoadMore<Notification, NotificationsRes>('notifications', () => ({}))
+const { items: notifications, count, first, refresh, more } = useLoadMore<Notification, NotificationsRes>('notifications', () => ({}))
 // each listing moves the read pointer of the user: only the first one tells which ones are new,
 // and as the list is sorted by date they are the first countNew ones
 const countNew = ref(0)

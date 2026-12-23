@@ -1,6 +1,12 @@
 <template>
+  <v-alert
+    v-if="fetchSubscriptions.error.value"
+    :text="getErrorMsg(fetchSubscriptions.error.value)"
+    color="error"
+    variant="outlined"
+  />
   <v-progress-linear
-    v-if="!fetchSubscriptions.data.value"
+    v-else-if="!fetchSubscriptions.data.value"
     color="primary"
     indeterminate
   />
@@ -103,6 +109,7 @@ fr:
 
 <script lang="ts" setup>
 import type { Event, WebhookSubscription } from '#api/types'
+import { getErrorMsg } from '@data-fair/lib-vue/ui-notif.js'
 import { mdiClose, mdiPlus } from '@mdi/js'
 
 const {
@@ -133,7 +140,7 @@ const subscriptionsParams = computed(() => ({
   size: 100,
   sender: noSender ? 'none' : serializeSender(sender ?? session.state.account)
 }))
-const fetchSubscriptions = useFetch<{ results: WebhookSubscription[] }>($apiPath + '/webhook-subscriptions', { query: subscriptionsParams })
+const fetchSubscriptions = useFetch<{ results: WebhookSubscription[] }>($apiPath + '/webhook-subscriptions', { query: subscriptionsParams, notifError: false })
 const subscriptions = computed(() => fetchSubscriptions.data.value?.results ?? [])
 
 // open the new webhook: its history and its test button are what comes next

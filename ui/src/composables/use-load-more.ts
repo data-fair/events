@@ -14,7 +14,7 @@ export const useLoadMore = <T extends { _id?: string }, R extends Page<T> = Page
     first.value = res
     items.value = res.results
     count.value = res.count
-  })
+  }, { catch: 'error' })
 
   const more = useAsyncAction(async () => {
     if (!items.value) return
